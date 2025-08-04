@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Interface Singularity</title>
+    <style>
+        :root {
+            --color_theme_bg_pop: #FF6719;
+            --background_pop: #FF6719;
+            --cover_bg_color: #f4f5f0;
+            --background_pop_darken: #ff5600;
+            --print_on_pop: #ffffff;
+            --color_theme_bg_pop_darken: #ff5600;
+            --color_theme_print_on_pop: #ffffff;
+            --color_theme_bg_pop_20: rgba(255, 103, 25, 0.2);
+            --color_theme_bg_pop_30: rgba(255, 103, 25, 0.3);
+            --border_subtle: #f6e7df;
+            --background_subtle: rgba(255, 232, 221, 0.4);
+            --print_pop: #ff6719;
+            --color_theme_accent: #ff6719;
+            --cover_print_primary: #363737;
+            --cover_print_secondary: #757575;
+            --cover_print_tertiary: #b6b6b6;
+            --cover_border_color: #ff6719;
+            --background_contrast_1: #f0f0f0;
+            --background_contrast_2: #dddddd;
+            --background_contrast_3: #b7b7b7;
+            --background_contrast_4: #929292;
+            --background_contrast_5: #515151;
+            --color_theme_detail: #e6e6e6;
+            --background_contrast_pop: rgba(255, 103, 25, 0.4);
+            --color_theme_bg_contrast_pop: rgba(255, 103, 25, 0.4);
+            --input_background: #ffffff;
+            --cover_input_background: #ffffff;
+            --tooltip_background: #191919;
+            --background_pop_rgb: 255, 103, 25;
+            --background_pop_rgb_pc: 255 103 25;
+            --color_theme_bg_pop_rgb: 255, 103, 25;
+            --color_theme_bg_pop_rgb_pc: 255 103 25;
+            --color_theme_accent_rgb: 255, 103, 25;
+            --color_theme_accent_rgb_pc: 255 103 25;
+        }
+
+        body {
+            background-color: var(--cover_bg_color);
+            color: var(--cover_print_primary);
+            font-family: Georgia, serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            font-size: 18px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 80px;
+            gap: 80px;
+        }
+        
+        .text-content {
+            flex: 0 0 60%;
+        }
+        
+        .visual-content {
+            flex: 0 0 40%;
+            position: sticky;
+            top: 50px;
+            height: fit-content;
+        }
+        
+        .orb-container {
+            text-align: center;
+            margin: 0;
+            background: var(--cover_bg_color);
+            padding: 20px 0;
+        }
+        
+        .orb {
+            display: inline-block;
+            width: 240px;
+            height: 240px;
+            border: 2px solid #000000;
+            border-radius: 50%;
+            position: relative;
+            margin: 30px;
+            animation: warp 8s cubic-bezier(0.4, 0, 0.6, 1) infinite, borderWarp 6s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite, drift 10s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+        }
+        
+        .human-body {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, 100vh);
+            width: 67px;
+            height: 100px;
+            opacity: 0;
+            transition: opacity 0.5s ease-out, transform 0.8s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .human-body.visible {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+        
+        .human-body img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        @keyframes warp {
+            0% {
+                border-radius: 50% 50% 50% 50%;
+            }
+            12% {
+                border-radius: 53% 47% 52% 48%;
+            }
+            25% {
+                border-radius: 47% 53% 49% 51%;
+            }
+            37% {
+                border-radius: 52% 48% 46% 54%;
+            }
+            50% {
+                border-radius: 48% 52% 53% 47%;
+            }
+            62% {
+                border-radius: 54% 46% 48% 52%;
+            }
+            75% {
+                border-radius: 46% 54% 52% 48%;
+            }
+            87% {
+                border-radius: 51% 49% 47% 53%;
+            }
+            100% {
+                border-radius: 50% 50% 50% 50%;
+            }
+        }
+        
+        @keyframes borderWarp {
+            0% { border-width: 2px; }
+            20% { border-width: 3.5px; }
+            40% { border-width: 1px; }
+            60% { border-width: 2.8px; }
+            80% { border-width: 1.3px; }
+            100% { border-width: 2px; }
+        }
+        
+        @keyframes drift {
+            0% { 
+                transform: translateX(0) translateY(0) scale(1); 
+            }
+            25% { 
+                transform: translateX(4px) translateY(-3px) scale(1.003); 
+            }
+            50% { 
+                transform: translateX(-3px) translateY(5px) scale(0.997); 
+            }
+            75% { 
+                transform: translateX(2px) translateY(-2px) scale(1.002); 
+            }
+            100% { 
+                transform: translateX(0) translateY(0) scale(1); 
+            }
+        }
+        
+        p {
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 48px;
+            font-weight: 300;
+            text-align: left;
+            margin: 0 0 20px 0;
+            padding: 60px 80px 0 80px;
+            color: var(--cover_print_primary);
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--cover_print_secondary);
+            margin: 0 0 60px 0;
+            padding: 0 80px;
+            line-height: 1.4;
+        }
+        
+        .chapter-button {
+            background: var(--cover_bg_color);
+            border: 2px solid var(--cover_print_primary);
+            color: var(--cover_print_primary);
+            font-family: Georgia, serif;
+            font-size: 16px;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 40px 0 20px 0;
+            transition: all 0.3s ease;
+            display: block;
+            width: fit-content;
+            position: sticky;
+            top: 20px;
+            z-index: 50;
+        }
+        
+        .chapter-button::before {
+            content: '';
+            position: absolute;
+            top: calc(100% + 5px);
+            left: -20px;
+            right: -20px;
+            height: 120px;
+            background: linear-gradient(to bottom, 
+                var(--cover_bg_color) 0%, 
+                rgba(244, 245, 240, 0.8) 25%, 
+                rgba(244, 245, 240, 0.5) 50%, 
+                rgba(244, 245, 240, 0.2) 75%, 
+                rgba(244, 245, 240, 0) 100%);
+            pointer-events: none;
+            z-index: 49;
+        }
+        
+        .chapter-button:hover {
+            border-color: var(--cover_print_primary);
+            background-color: rgba(255, 255, 0, 0.1);
+        }
+        
+        .chapter-button.active {
+            background-color: rgba(255, 255, 0, 0.2);
+            border-color: var(--cover_print_primary);
+        }
+        
+        .chapter-content {
+            max-height: 2000px;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            position: relative;
+        }
+        
+        .chapter-content.collapsed {
+            max-height: 0;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .fill-blank {
+            border-bottom: 2px solid #000000;
+            display: inline-block;
+            width: 100px;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>The Interface Singularity</h1>
+    <p class="subtitle">The interface singularity is the moment when technology anticipates and acts on our intent before we consciously express it.</p>
+    
+    <div class="container">
+        <div class="text-content">
+            <button class="chapter-button" onclick="toggleChapter()">Chapter 1: the body <> soul misalignment that drives us all</button>
+            
+            <div class="chapter-content" id="chapterContent">
+                <p> <br><br>
+                    Humanity is driven forward by the permanent state of dissonance we all exist within: <br><br>
+                </p>
+                
+                <p>We have consciousness, souls, abstract minds and identities, spirituality… We are <span class="fill-blank"></span> by nature.</p>
+                <p>Yet we are forced to exist in the limited, physical realm.<br><br>
+
+                    <body inside of the orb>
+
+                    Look at all that exists outside of ourselves!!<br><br>
+
+                    Our minds, souls, consicousnness are what defines who we are. It's the difference between existence and life. This is the stage of the human experience. If we put a full, perfectly healthy human body together - every muscle, bone, x… it wouldn't spring into a fully conscious, living being. There is grander within all of us that extends far beyond our physical make-up.<br><br>
+                    
+
+                    But alas, we are here. We have our six senses to channel our consciousness through and carry out our daily activities. <br><br>
+                    
+                    Peace comes from full alignment of mind, body, and soul. But how can we make our body be in alignment with something so much larger than itself? <br><br>
+                    
+                    <surface area shown>
+                    
+                    Everyone has an abstract vision of themselves in their mind - an intangible sense of self. We spend our lives trying to articulate and understand that ever evolving, nebulous identity, while simultaneously searching for mediums here on Earth that feel in alignment to who we are. This moves us closer to that soul <> body alignment (a state of "peace"). <br><br>
+                    
+                    EXAMPLES (with moving graphic) <br><br>
+                    
+                    This tension drives humanity. It is the driving force behind the smallest, micro individual human behaviors - (examples). It's the ultimate driving force behind all of humanity's greatest forward movement and innovations. <br><br>
+                    
+                    Let's unpack:</p>
+            </div>
+            
+            <button class="chapter-button" onclick="toggleChapter2()">Chapter 2: a history of misalignment mitigation through innovation</button>
+            
+            <div class="chapter-content" id="chapter2Content">
+                <p>Chapter 2 text here</p>
+            </div>
+        </div>
+        
+        <div class="visual-content">
+            <div class="orb-container">
+                <div class="orb">
+                    <div class="human-body">
+                        <img src="body.png" alt="Human body outline" style="width: 67px; height: 100px; object-fit: contain;" />
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Funnel graph positioned below orb -->
+            <div style="text-align: center; margin: 40px 0;">
+                <svg id="funnelSvg" width="400" height="320" viewBox="0 0 400 320" fill="none" stroke="#000000" stroke-width="2">
+                    <!-- Left vertical line - tapers inward toward top -->
+                    <path d="M 197 10 L 192 140" />
+                    
+                    <!-- Right vertical line - tapers inward toward top -->
+                    <path d="M 203 10 L 208 140" />
+                    
+                    <!-- Left curved connection -->
+                    <path d="M 192 140 C 192 155, 160 165, 50 165" />
+                    
+                    <!-- Right curved connection -->
+                    <path d="M 208 140 C 208 155, 240 165, 350 165" />
+                    
+                    <!-- Left arrow -->
+                    <line x1="55" y1="160" x2="50" y2="165" />
+                    <line x1="55" y1="170" x2="50" y2="165" />
+                    
+                    <!-- Right arrow -->
+                    <line x1="345" y1="160" x2="350" y2="165" />
+                    <line x1="345" y1="170" x2="350" y2="165" />
+                    
+                    <!-- Interactive circles - fill only inside funnel, outline always visible -->
+                    <defs>
+                        <mask id="funnelMask">
+                            <rect width="400" height="320" fill="black"/>
+                            <!-- Single continuous path for funnel and extended area -->
+                            <path d="M 197 10 L 192 140 C 192 155, 160 165, 50 165 L 0 165 L 0 320 L 400 320 L 400 165 L 350 165 C 240 165, 208 155, 208 140 L 203 10 Z" fill="white"/>
+                        </mask>
+                    </defs>
+                    <!-- Fill circle - only visible inside funnel -->
+                    <circle id="hoverCircleFill" cx="200" cy="50" r="15" fill="#000000" opacity="0" mask="url(#funnelMask)" />
+                    <!-- Outline circle - always visible -->
+                    <circle id="hoverCircleOutline" cx="200" cy="50" r="15" fill="none" stroke="#000000" stroke-width="2" opacity="0" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('scroll', function() {
+            const scrollY = window.scrollY;
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const humanBody = document.querySelector('.human-body');
+            
+            // Calculate scroll progress (0 to 1)
+            const scrollProgress = Math.min(scrollY / (windowHeight * 0.5), 1);
+            
+            if (scrollProgress > 0.2) {
+                humanBody.classList.add('visible');
+            } else {
+                humanBody.classList.remove('visible');
+            }
+        });
+        
+        function toggleChapter() {
+            const button = document.querySelector('.chapter-button');
+            const content = document.getElementById('chapterContent');
+            const visualContent = document.querySelector('.visual-content');
+            
+            button.classList.toggle('active');
+            content.classList.toggle('collapsed');
+            
+            if (content.classList.contains('collapsed')) {
+                visualContent.style.opacity = '0.3';
+            } else {
+                visualContent.style.opacity = '1';
+            }
+        }
+        
+        function toggleChapter2() {
+            const buttons = document.querySelectorAll('.chapter-button');
+            const button = buttons[1]; // Second button
+            const content = document.getElementById('chapter2Content');
+            const visualContent = document.querySelector('.visual-content');
+            
+            button.classList.toggle('active');
+            content.classList.toggle('collapsed');
+            
+            if (content.classList.contains('collapsed')) {
+                visualContent.style.opacity = '0.3';
+            } else {
+                visualContent.style.opacity = '1';
+            }
+        }
+        
+        // Funnel hover interaction
+        document.addEventListener('DOMContentLoaded', function() {
+            const funnelSvg = document.getElementById('funnelSvg');
+            const hoverCircleFill = document.getElementById('hoverCircleFill');
+            const hoverCircleOutline = document.getElementById('hoverCircleOutline');
+            
+            if (funnelSvg && hoverCircleFill && hoverCircleOutline) {
+                funnelSvg.addEventListener('mouseenter', function() {
+                    hoverCircleFill.style.opacity = '1';
+                    hoverCircleOutline.style.opacity = '1';
+                });
+                
+                funnelSvg.addEventListener('mouseleave', function() {
+                    hoverCircleFill.style.opacity = '0';
+                    hoverCircleOutline.style.opacity = '0';
+                });
+                
+                funnelSvg.addEventListener('mousemove', function(e) {
+                    const rect = funnelSvg.getBoundingClientRect();
+                    const svgY = ((e.clientY - rect.top) / rect.height) * 320; // Convert to SVG coordinates
+                    const svgX = ((e.clientX - rect.left) / rect.width) * 400; // Convert to SVG X coordinates
+                    
+                    // Keep Y within extended bounds (10 to 265 - about 5 lines below funnel)
+                    const constrainedY = Math.max(10, Math.min(265, svgY));
+                    
+                    // Calculate X position with smooth transition to center
+                    let constrainedX;
+                    
+                    if (constrainedY <= 140) {
+                        // In the tapered section - fully locked to center
+                        constrainedX = 200;
+                    } else if (constrainedY <= 200) {
+                        // Transition zone - gradually pull towards center as you go up
+                        const transitionProgress = (constrainedY - 140) / (200 - 140); // 0 to 1
+                        const mouseX = Math.max(15, Math.min(385, svgX));
+                        // Blend between mouse position and center based on height
+                        constrainedX = mouseX * transitionProgress + 200 * (1 - transitionProgress);
+                    } else {
+                        // Below transition zone - free to follow mouse X
+                        constrainedX = Math.max(15, Math.min(385, svgX));
+                    }
+                    
+                    // Update both circles position
+                    hoverCircleFill.setAttribute('cy', constrainedY);
+                    hoverCircleFill.setAttribute('cx', constrainedX);
+                    hoverCircleOutline.setAttribute('cy', constrainedY);
+                    hoverCircleOutline.setAttribute('cx', constrainedX);
+                    
+                    // Keep fill black
+                    hoverCircleFill.setAttribute('fill', '#000000');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
